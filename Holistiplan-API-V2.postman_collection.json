@@ -1,0 +1,3844 @@
+{
+  "info": {
+    "name": "Holistiplan API V2",
+    "description": "Holistiplan RESTful Public API V2\n\nFor API access and credentials, contact support@holistiplan.com\n\nDocumentation: https://app.holistiplan.com/api/public/docs/v2/\n\nImport a matching Postman environment file to set base_url and token_url for Production, Staging, or Local Development.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get Access Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const token = pm.response.json().access_token;",
+                  "    pm.collectionVariables.set('access_token', token);",
+                  "    console.log('Token updated successfully');",
+                  "} else {",
+                  "    console.log('Auth failed:', pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{token_url}}",
+              "host": [
+                "{{token_url}}"
+              ]
+            },
+            "description": "Get an OAuth2 access token using client credentials.\n\nContact support@holistiplan.com for API credentials."
+          },
+          "response": []
+        }
+      ],
+      "description": "OAuth2 client credentials authentication"
+    },
+    {
+      "name": "Units",
+      "item": [
+        {
+          "name": "List all available Units",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/units",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific Unit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/units/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "units",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve a specific Unit"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Households",
+      "item": [
+        {
+          "name": "List all available households",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households"
+              ],
+              "query": [
+                {
+                  "key": "created",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "crm_key",
+                  "value": "",
+                  "description": "Filter by CRM Key (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports 'clients'.  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['created', 'last_updated', 'unit']. To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by name of household (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Adapted from DRF rest_framework.mixins.ListModelMixin\nSee also docstring of public_api.workflows.households.add_tax_income_id_list_to_households\n(this override exists to call that function before passing a list to the serializer)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new household",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households"
+              ]
+            },
+            "description": "Create a new household.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"display_name\": \"\",\n  \"state\": \"\",\n  \"clients\": [],\n  \"crm_key\": \"\",\n  \"external_reference\": \"\",\n  \"firm_subsidiary_id\": 0,\n  \"tax_preparer\": 0,\n  \"primary_advisor\": 0,\n  \"user_access\": [],\n  \"unit_access\": [],\n  \"append_user_access\": [],\n  \"append_unit_access\": [],\n  \"team\": [],\n  \"append_team\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Households create or update many create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/create_or_update_many",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                "create_or_update_many"
+              ]
+            },
+            "description": "Create or update many households. If updating a household, include ID of the household with an ID field"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete many households",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/delete_many",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                "delete_many"
+              ]
+            },
+            "description": "Deletes a list of households by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific household",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports 'clients'.  (Type: string) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve a specific household"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a household",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Replace a household",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"display_name\": \"\",\n  \"state\": \"\",\n  \"clients\": [],\n  \"crm_key\": \"\",\n  \"external_reference\": \"\",\n  \"firm_subsidiary_id\": 0,\n  \"tax_preparer\": 0,\n  \"primary_advisor\": 0,\n  \"user_access\": [],\n  \"unit_access\": [],\n  \"append_user_access\": [],\n  \"append_unit_access\": [],\n  \"team\": [],\n  \"append_team\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a household",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update a household",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"display_name\": \"\",\n  \"state\": \"\",\n  \"clients\": [],\n  \"crm_key\": \"\",\n  \"external_reference\": \"\",\n  \"firm_subsidiary_id\": 0,\n  \"tax_preparer\": 0,\n  \"primary_advisor\": 0,\n  \"user_access\": [],\n  \"unit_access\": [],\n  \"append_user_access\": [],\n  \"append_unit_access\": [],\n  \"team\": [],\n  \"append_team\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a household",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Delete a household"
+          },
+          "response": []
+        },
+        {
+          "name": "Deactivate a household",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id/deactivate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id",
+                "deactivate"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Deactivates a household by setting is_billed_household to false. This action is only applicable for firms with per-household subscription billing. Households cannot be deactivated if they were reactivated within the last 12 months."
+          },
+          "response": []
+        },
+        {
+          "name": "Reactivate a household",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/households/:id/reactivate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "households",
+                ":id",
+                "reactivate"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Reactivates a household by setting is_billed_household to true."
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Lists all available clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients"
+              ],
+              "query": [
+                {
+                  "key": "created",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "crm_key",
+                  "value": "",
+                  "description": "Filter by CRM Key (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['created', 'last_updated']. To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "A search term. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all the available clients"
+          },
+          "response": []
+        },
+        {
+          "name": "Creates a new client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients"
+              ]
+            },
+            "description": "Creates a new client",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"middle_name\": \"\",\n  \"last_name\": \"\",\n  \"primary_contact\": false,\n  \"birth_date\": \"2024-01-15\",\n  \"suffix\": \"\",\n  \"title\": \"\",\n  \"household\": 0,\n  \"crm_key\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create or update many clients.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/create_or_update_many",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                "create_or_update_many"
+              ]
+            },
+            "description": "Create or update many clients. If updating a client, include ID of the client with an ID field"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete many clients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/delete_many",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                "delete_many"
+              ]
+            },
+            "description": "Delete a list of clients by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the specific client",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves the specific client"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Replace a client",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"middle_name\": \"\",\n  \"last_name\": \"\",\n  \"primary_contact\": false,\n  \"birth_date\": \"2024-01-15\",\n  \"suffix\": \"\",\n  \"title\": \"\",\n  \"household\": 0,\n  \"crm_key\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a client",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update a client",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"middle_name\": \"\",\n  \"last_name\": \"\",\n  \"primary_contact\": false,\n  \"birth_date\": \"2024-01-15\",\n  \"suffix\": \"\",\n  \"title\": \"\",\n  \"household\": 0,\n  \"crm_key\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a client",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/clients/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "clients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Delete a client"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List all users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports 'units'.  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['last_name', 'first_name', 'email']. To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by name and email of the user (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Create a new user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"last_name\": \"\",\n  \"email\": \"user@example.com\",\n  \"firm_admin\": false,\n  \"units\": [],\n  \"firm_permission_groups\": [],\n  \"invite_while_creating\": false,\n  \"default_firm_subsidiary\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports 'units'.  (Type: string) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve a specific user"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace an existing user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Replace an existing user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"last_name\": \"\",\n  \"email\": \"user@example.com\",\n  \"firm_admin\": false,\n  \"units\": [],\n  \"firm_permission_groups\": [],\n  \"invite_while_creating\": false,\n  \"default_firm_subsidiary\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an existing user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update an existing user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"\",\n  \"last_name\": \"\",\n  \"email\": \"user@example.com\",\n  \"firm_admin\": false,\n  \"units\": [],\n  \"firm_permission_groups\": [],\n  \"invite_while_creating\": false,\n  \"default_firm_subsidiary\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a user",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Delete a user"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset password, send invite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id/reset_password_and_send_invite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "reset_password_and_send_invite"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Reset password and send an invitation email for a new user"
+          },
+          "response": []
+        },
+        {
+          "name": "Send the user a password recovery email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id/send_password_reset",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "send_password_reset"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Send the user a password recovery email"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Income Tax",
+      "item": [
+        {
+          "name": "Lists all available Income Tax records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/income_tax",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "income_tax"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['household','tax_payer_1','tax_payer_2'].  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "household",
+                  "value": "0.0",
+                  "description": "Filter by household id. (Type: number) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to last updated datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['tax_payer_1','tax_payer_2', 'year', 'last_updated'] To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "tax_payer_1",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "tax_payer_2",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all available Income Tax records"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the specific Income Tax record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/income_tax/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "income_tax",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['household','tax_payer_1','tax_payer_2'].  (Type: string) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this income tax."
+                }
+              ]
+            },
+            "description": "Retrieves the specific Income Tax record"
+          },
+          "response": []
+        },
+        {
+          "name": "Create a tax report based on this income tax record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/income_tax/:id/create_tax_report",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "income_tax",
+                ":id",
+                "create_tax_report"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this income tax."
+                }
+              ]
+            },
+            "description": "Create a tax report based on this income tax record",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Scenario Analyses",
+      "item": [
+        {
+          "name": "List all income tax scenario analyses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/scenario_analyses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "scenario_analyses"
+              ],
+              "query": [
+                {
+                  "key": "created",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for scenarios created on or after this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for scenarios created on or before this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma separated fields from id to object. Currently supports 'household', 'tax_payer_1', 'tax_payer_2'. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "household",
+                  "value": "0",
+                  "description": "Filter by household ID (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by last updated datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for scenarios updated on or after this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "last_updated__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for scenarios updated on or before this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields: 'tax_payer_1', 'tax_payer_2', 'year', 'last_updated'. Use '-' prefix for descending order. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "tax_payer_1",
+                  "value": "0",
+                  "description": "Filter by tax payer 1 ID (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "tax_payer_2",
+                  "value": "0",
+                  "description": "Filter by tax payer 2 ID (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "0",
+                  "description": "Filter by tax year (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all income tax scenario analyses"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific income tax scenario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/scenario_analyses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "scenario_analyses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this income tax."
+                }
+              ]
+            },
+            "description": "Retrieve a specific income tax scenario by ID"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tax Returns",
+      "item": [
+        {
+          "name": "Lists all available of tax return being processed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['household'].  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['input_year','household', 'uploaded_at'] To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "Filter by status. Possible statuses [awaitingFile, processing, error, done, needsReview, ignore] (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "uploaded_at",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by uploaded at datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "uploaded_at__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to uploaded at datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "uploaded_at__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to uploaded at datetime. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all available tax return records"
+          },
+          "response": []
+        },
+        {
+          "name": "Creates a new tax return",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns"
+              ]
+            },
+            "description": "Creates a new tax return",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"household\": 0,\n  \"input_year\": \"\",\n  \"pdf\": \"\",\n  \"password\": \"\",\n  \"tax_document_type\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the specific tax return",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['household'].  (Type: string) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves the specific tax return"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a Tax Return",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Replace a tax return. Can only replace if existing PDF file does not exist.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"household\": 0,\n  \"input_year\": \"\",\n  \"pdf\": \"\",\n  \"password\": \"\",\n  \"tax_document_type\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a tax return",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update a tax return. Can only update PDF field if existing file does not exist.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"household\": 0,\n  \"input_year\": \"\",\n  \"pdf\": \"\",\n  \"password\": \"\",\n  \"tax_document_type\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a tax return",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Delete a tax return"
+          },
+          "response": []
+        },
+        {
+          "name": "Multipart upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_returns/:id/multipart_upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_returns",
+                ":id",
+                "multipart_upload"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Multipart upload of PDF",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "pdf",
+                  "value": "",
+                  "type": "file",
+                  "description": ""
+                },
+                {
+                  "key": "password",
+                  "value": "",
+                  "type": "text",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tax Report",
+      "item": [
+        {
+          "name": "Lists all available Tax Report records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_reports",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_reports"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Which field to use when ordering the results. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all available Tax Report records"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the specific Tax Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_reports/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_reports",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves the specific Tax Report"
+          },
+          "response": []
+        },
+        {
+          "name": "Queue a PDF snapshot for this tax report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_reports/:id/queue_pdf_snapshot",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_reports",
+                ":id",
+                "queue_pdf_snapshot"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Queue a PDF snapshot generation job for this tax report. The tax report ID comes from the URL path parameter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"as_user\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Roth Projection",
+      "item": [
+        {
+          "name": "Lists all available Roth Projection records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roth_projections",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roth_projections"
+              ],
+              "query": [
+                {
+                  "key": "household",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Which field to use when ordering the results. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year__gte",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year__lte",
+                  "value": "0",
+                  "description": " (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all available Roth Projection records"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the specific Roth Projection",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roth_projections/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roth_projections",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this projection."
+                }
+              ]
+            },
+            "description": "Retrieves the specific Roth Projection"
+          },
+          "response": []
+        },
+        {
+          "name": "Queue a PDF snapshot for this Roth projection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roth_projections/:id/queue_pdf_snapshot",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roth_projections",
+                ":id",
+                "queue_pdf_snapshot"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this projection."
+                }
+              ]
+            },
+            "description": "Queue a PDF snapshot generation job for this Roth projection. The projection ID comes from the URL path parameter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"as_user\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tax Letters",
+      "item": [
+        {
+          "name": "List tax letter status for households",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_letter_status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_letter_status"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "0",
+                  "description": "Tax year for filtering. Defaults to current year if not provided. (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns tax letter status information for households for a given year"
+          },
+          "response": []
+        },
+        {
+          "name": "Create PDF zip job for tax letters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_letter_status/queue_zip_of_snapshots",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_letter_status",
+                "queue_zip_of_snapshots"
+              ]
+            },
+            "description": "Creates a background job to generate a ZIP file of tax letter PDFs for multiple households. Maximum 100 households per request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 0,\n  \"mode\": \"\",\n  \"household_ids\": [],\n  \"as_user\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve tax letter status for a household",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_letter_status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_letter_status",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "0",
+                  "description": "Tax year for filtering. Defaults to current year if not provided. (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve tax letter status for a specific household"
+          },
+          "response": []
+        },
+        {
+          "name": "Queue a PDF snapshot for this tax letter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax_letter_status/:id/queue_pdf_snapshot",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax_letter_status",
+                ":id",
+                "queue_pdf_snapshot"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Queue a PDF snapshot generation job for this household's tax letter. The household ID comes from the URL path parameter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 0,\n  \"mode\": \"\",\n  \"as_user\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PDF Snapshots",
+      "item": [
+        {
+          "name": "List all queued PDF Snapshots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pdf_snapshots",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pdf_snapshots"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['name', 'created_at']. To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all queued PDF Snapshots"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve specific status of a PDF Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pdf_snapshots/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pdf_snapshots",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve specific status of a PDF Snapshot"
+          },
+          "response": []
+        },
+        {
+          "name": "Download a specific PDF Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pdf_snapshots/:id/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pdf_snapshots",
+                ":id",
+                "download"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Download a specific PDF Snapshot"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Client Upload Links",
+      "item": [
+        {
+          "name": "Lists all available client upload links",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links"
+              ],
+              "query": [
+                {
+                  "key": "client",
+                  "value": "",
+                  "description": "Filter by client. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created_at",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created at datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created_at__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to created at datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created_at__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to created at datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['client'].  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['input_year','client', 'uploaded_at'] To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "",
+                  "description": "Filter by year. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all available client upload links"
+          },
+          "response": []
+        },
+        {
+          "name": "Creates a new client upload link.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links"
+              ]
+            },
+            "description": "Creates a client upload link.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": 0,\n  \"year\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Many",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/create_many",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                "create_many"
+              ]
+            },
+            "description": "Bulk create client upload links"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves client upload link.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['client'].  (Type: string) - Optional",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves client upload link."
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a client upload link.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Replace a client upload links.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": 0,\n  \"year\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a client upload link.",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update a client upload link.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": 0,\n  \"year\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a client upload link",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Delete a client upload link"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client_upload_links/:id/refresh_link",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client_upload_links",
+                ":id",
+                "refresh_link"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Refreshes client upload link with new link and expiry date"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Usage",
+      "item": [
+        {
+          "name": "Lists all upload usage records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usage",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usage"
+              ],
+              "query": [
+                {
+                  "key": "advisor",
+                  "value": "",
+                  "description": "Filter by advisor's username. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to the created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to the created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "Expands result of comma seperated fields from id to object. Currently only supports ['household'].  (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "firm",
+                  "value": "0.0",
+                  "description": "Filter by ID of firm. (Type: number) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['firm', 'source', 'created'] To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by advisor first name or last name or firm name. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "source",
+                  "value": "",
+                  "description": "Filter by source of usage. Possible values to filter by ['tax', 'tax_status', 'insurance', 'corelogic', 'other'] (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all upload usage records"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves the upload usage record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usage/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usage",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves the upload usage record"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Firm Permission Groups",
+      "item": [
+        {
+          "name": "List all firm permission groups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firm_permission_groups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firm_permission_groups"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific firm permission group",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firm_permission_groups/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firm_permission_groups",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve a specific firm permission group"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AffiliationFirms",
+      "item": [
+        {
+          "name": "Lists all affiliation firms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/affiliation_firms",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "affiliation_firms"
+              ],
+              "query": [
+                {
+                  "key": "created_at",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter by created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created_at__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is greater than or equal to the created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "created_at__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for datetime that is less than or equal to the created datetime. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Order by field. Possible fields to order by ['firm', 'source', 'created'] To do reverse ordering put a '-' in front of the field. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by firm name or email. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all affiliation firms"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieves an affiliation firm",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/affiliation_firms/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "affiliation_firms",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieves an affiliation firm"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Subsidiaries",
+      "item": [
+        {
+          "name": "List all subsidiaries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Which field to use when ordering the results. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "A search term. (Type: string) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all firm subsidiaries accessible to the current user. Logo data is not included in listings."
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new subsidiary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries"
+              ]
+            },
+            "description": "Create a new firm subsidiary. Logo upload is handled separately via the upload_logo action.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"disclaimer\": \"\",\n  \"insurance_disclaimer\": \"\",\n  \"estate_asset_diagram_disclaimer\": \"\",\n  \"explainers_disclaimer\": \"\",\n  \"tax_letter_disclaimer\": \"\",\n  \"estate_will_and_trust_disclaimer\": \"\",\n  \"estate_financial_poa_disclaimer\": \"\",\n  \"estate_medical_poa_disclaimer\": \"\",\n  \"estate_beneficiary_disclaimer\": \"\",\n  \"tax_payer_approval_header\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific subsidiary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Retrieve details of a specific firm subsidiary. Logo data is not included."
+          },
+          "response": []
+        },
+        {
+          "name": "Update a subsidiary",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Update a firm subsidiary. Logo upload is handled separately via the upload_logo action.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"disclaimer\": \"\",\n  \"insurance_disclaimer\": \"\",\n  \"estate_asset_diagram_disclaimer\": \"\",\n  \"explainers_disclaimer\": \"\",\n  \"tax_letter_disclaimer\": \"\",\n  \"estate_will_and_trust_disclaimer\": \"\",\n  \"estate_financial_poa_disclaimer\": \"\",\n  \"estate_medical_poa_disclaimer\": \"\",\n  \"estate_beneficiary_disclaimer\": \"\",\n  \"tax_payer_approval_header\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Partially update a subsidiary",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Partially update a firm subsidiary. Logo upload is handled separately via the upload_logo action.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"disclaimer\": \"\",\n  \"insurance_disclaimer\": \"\",\n  \"estate_asset_diagram_disclaimer\": \"\",\n  \"explainers_disclaimer\": \"\",\n  \"tax_letter_disclaimer\": \"\",\n  \"estate_will_and_trust_disclaimer\": \"\",\n  \"estate_financial_poa_disclaimer\": \"\",\n  \"estate_medical_poa_disclaimer\": \"\",\n  \"estate_beneficiary_disclaimer\": \"\",\n  \"tax_payer_approval_header\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a subsidiary",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload or update subsidiary logo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subsidiaries/:id/upload_logo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "subsidiaries",
+                ":id",
+                "upload_logo"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Path parameter: id"
+                }
+              ]
+            },
+            "description": "Upload or update the logo image for a firm subsidiary. Accepts multipart form data with an image file (JPEG, PNG, or GIF). Max file size is 10MB.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "logo",
+                  "value": "",
+                  "type": "file",
+                  "description": "Logo image file (JPEG, PNG, or GIF)"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "User Activity Report",
+      "item": [
+        {
+          "name": "Lists all user activity report data",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user_activity_report",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user_activity_report"
+              ],
+              "query": [
+                {
+                  "key": "activity",
+                  "value": "",
+                  "description": "Filter by specific activity type. Available options: 'Scenario Analysis Page', 'Tax Report', 'Range Calc', 'Tax Explainer', 'Tax Letter', 'DAF Explainer', 'Roth Explainer', 'QCD Explainer', 'Insurance Upload', 'Insurance Review'. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "advisor__first_name",
+                  "value": "",
+                  "description": "Filter by advisor first name (case-insensitive partial match). (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "advisor__last_name",
+                  "value": "",
+                  "description": "Filter by advisor last name (case-insensitive partial match). (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "advisor_id",
+                  "value": "0",
+                  "description": "Filter by advisor user ID. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "date",
+                  "value": "2024-01-15",
+                  "description": "Filter by activity date (YYYY-MM-DD format). (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "date__gte",
+                  "value": "2024-01-15",
+                  "description": "Filter for dates greater than or equal to this date (YYYY-MM-DD format). (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "date__lte",
+                  "value": "2024-01-15",
+                  "description": "Filter for dates less than or equal to this date (YYYY-MM-DD format). (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists user activity report data showing advisor usage of key platform features. Tracks activities like scenario analysis, tax reports, explainers, and insurance tools."
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Household Activity",
+      "item": [
+        {
+          "name": "List household activity records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/household_activity",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "household_activity"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "",
+                  "description": "Filter by action type (e.g., CREATE, DEACTIVATE, REACTIVATE) (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "action_at",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": " (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "action_at__gte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for activities on or after this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "action_at__lte",
+                  "value": "2024-01-15T10:30:00Z",
+                  "description": "Filter for activities on or before this datetime (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "household_id",
+                  "value": "0",
+                  "description": "Filter by household ID (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "Number of results to return per page. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "The initial index from which to return the results. (Type: integer) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "description": "Which field to use when ordering the results. (Type: string) - Optional",
+                  "disabled": true
+                },
+                {
+                  "key": "user_id",
+                  "value": "0",
+                  "description": "Filter by user ID (Type: integer) - Optional",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns household activity records for reporting purposes. Includes household ID, household name, user email, user ID, action, and date. Results are ordered by date (newest first)."
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a specific household activity record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/household_activity/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "household_activity",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "A unique integer value identifying this household activity."
+                }
+              ]
+            },
+            "description": "Retrieve a specific household activity record by ID"
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "",
+      "description": "V2 API Base URL (set by environment)"
+    },
+    {
+      "key": "token_url",
+      "value": "",
+      "description": "OAuth2 Token Endpoint (set by environment)"
+    },
+    {
+      "key": "client_id",
+      "value": "",
+      "description": "OAuth2 Client ID"
+    },
+    {
+      "key": "client_secret",
+      "value": "",
+      "description": "OAuth2 Client Secret"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "description": "OAuth2 Access Token (auto-populated by auth request)"
+    }
+  ]
+}
